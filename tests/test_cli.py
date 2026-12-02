@@ -242,7 +242,7 @@ class CliTests(unittest.TestCase):
         from types import SimpleNamespace
         from unittest.mock import AsyncMock, patch
         from magical_led import (DeviceState, Schedule, ScheduleRule, Topology,
-                                 VersionInfo, clock, color, effect, power, weekday_mask)
+                                 VersionInfo, color, effect, power, weekday_mask)
         from magical_led.cli import main
 
         # Dry-run previews for new commands (no BLE).

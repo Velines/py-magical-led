@@ -68,10 +68,10 @@ class ClientTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_read_power_observes_reports_during_subscription(self):
         for frame, expected in ((power(True), True), (b'\x05LEDOF' + bytes(10), False)):
-            async def subscribe(char, callback):
+            async def subscribe(char, callback, target=frame):
                 callback(char, b'short')
                 callback(char, encrypt(plaintext('STSC')))
-                callback(char, encrypt(frame))
+                callback(char, encrypt(target))
 
             self.client.start_notify = AsyncMock(side_effect=subscribe)
             self.client.stop_notify = AsyncMock()

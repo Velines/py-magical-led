@@ -3,8 +3,8 @@
 Wire formats follow docs/protocol.md and docs/current-state-readback.md.
 Fields not reported by the controller remain None; defaults are never fabricated.
 """
+from collections.abc import Iterable
 from dataclasses import dataclass
-from typing import Iterable
 
 from .frames import Topology
 from .protocol import plaintext
